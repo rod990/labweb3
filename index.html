@@ -1,13 +1,102 @@
 <!doctype html>
-<html lang="en">
-  <head>
+<html lang="es">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  </head>
-  <body>
-    <h1>Hello, world!</h1>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  </body>
+    <title>Lab 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container text-center mt-5">
+        <h1 id="saludo">Cargando saludo...</h1>
+        <button id="boton-tema" class="btn btn-outline-secondary mt-3">🌙 Modo oscuro</button>
+    </div>
+    <div class="container text-center mt-5">
+        <hr class="my-5">
+        <h3>Numeros</h3>
+        <div id="panel-estadisticas" class="d-flex justify-content-center gap-4 my-4 flex-wrap">
+        </div>
+        <hr class="my-5">
+        <div class="mb-5">
+            <h3>Me gusta</h3>
+            <h1 id="texto-contador" class="display-4 fw-bold text-primary">0</h1>
+            <div class="mt-3">
+                <button id="btn-restar" class="btn btn-danger btn-lg me-2">dislike</button>
+                <button id="btn-sumar" class="btn btn-success btn-lg">like</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let temaActual='claro';
+        const botonTema=document.querySelector('#boton-tema');
+        const saludoElemento=document.querySelector('#saludo');
+
+        function cambiarTema() {
+            document.body.classList.toggle('modo-oscuro');
+            temaActual=temaActual==='claro'?'oscuro':'claro';
+            botonTema.textContent=temaActual==='claro'?'🌙 Modo oscuro':'☀️ Modo claro';
+        }
+        function saludar(){
+            const horaActual=new Date().getHours();
+            let mensaje='';
+            if (horaActual >= 6 && horaActual<12) {
+                mensaje='Buenos dias';
+            }else if (horaActual >= 12 && horaActual<20){
+                mensaje = 'Buenas tardes';
+            }else{
+                mensaje = 'Buenas noches';
+            }
+            saludoElemento.textContent=mensaje;
+        }
+        botonTema.addEventListener('click',cambiarTema);
+        saludar();
+        const estadisticas = [
+            {etiqueta:'Proyectos',valor:24},
+            {etiqueta:'Clientes',valor:12},
+            {etiqueta:'Años de experiencia',valor:3},
+        ];
+        const contenedorStats=document.querySelector('#panel-estadisticas');
+        function renderizarEstadisticas(lista){
+            lista.forEach(function(item){
+                const tarjeta=document.createElement('div');
+                tarjeta.classList.add('tarjeta-stat');
+                tarjeta.innerHTML=`<span class="stat-numero" data-valor="${item.valor}">0</span><p class="mt-2 mb-0 fs-5">${item.etiqueta}</p>`;
+                contenedorStats.appendChild(tarjeta);});
+        }
+        function animarConteo(elemento,valorFinal) {
+            let valorActual=0;
+            const intervalo=setInterval(()=>{
+                valorActual++;
+                elemento.textContent=valorActual;
+                if (valorActual>=valorFinal){
+                    clearInterval(intervalo);
+                }},80); 
+        }
+
+        renderizarEstadisticas(estadisticas);
+
+        const numerosEstadisticas = document.querySelectorAll('.stat-numero');
+        numerosEstadisticas.forEach(numero=>{
+            const valorFinal=parseInt(numero.getAttribute('data-valor'));
+            animarConteo(numero, valorFinal);
+        });
+        let contadorInteracciones=0;
+        const textoContador=document.querySelector('#texto-contador');
+        const btnSumar=document.querySelector('#btn-sumar');
+        const btnRestar=document.querySelector('#btn-restar');
+        btnSumar.addEventListener('click',()=>{
+            contadorInteracciones++;
+            textoContador.textContent=contadorInteracciones;
+        });
+        btnRestar.addEventListener('click',()=>{
+            if (contadorInteracciones>0){
+                contadorInteracciones--;
+                textoContador.textContent=contadorInteracciones;
+            }
+        });
+    </script>
+</body>
 </html>
